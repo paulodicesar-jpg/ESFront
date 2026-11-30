@@ -72,11 +72,16 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: system-ui, -apple-system, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.5;
+  overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -119,6 +124,7 @@ body {
   border-radius: 10px;
   padding: 20px;
   box-shadow: var(--shadow-card);
+  min-width: 0;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -145,6 +151,7 @@ input[type="text"],
 select {
   flex: 1;
   min-width: 180px;
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--border-input);
   border-radius: 8px;
@@ -161,13 +168,16 @@ select:focus {
 }
 
 button {
+  min-height: 44px;
   padding: 10px 18px;
   border: none;
   border-radius: 8px;
   background-color: var(--accent);
   color: var(--accent-text);
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
@@ -203,7 +213,7 @@ button:disabled {
 
 .info-arvore {
   display: flex;
-  gap: 20px;
+  gap: 12px 20px;
   flex-wrap: wrap;
   margin-bottom: 12px;
   padding: 10px 14px;
@@ -214,24 +224,24 @@ button:disabled {
 }
 
 .area-arvore {
-  min-height: 280px;
-  max-height: 620px;
+  min-height: 260px;
+  max-height: 540px;
   border: 1px dashed var(--border-dashed);
   border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  display: block;
   color: var(--text-muted);
-  padding: 16px;
+  padding: 14px;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 svg.arvore-svg {
+  display: block;
   width: 100%;
+  min-width: 640px;
   max-width: 860px;
+  margin: 0 auto;
   overflow: visible;
-  flex-shrink: 0;
 }
 
 .aresta {
@@ -278,6 +288,7 @@ svg.arvore-svg {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow-wrap: anywhere;
 }
 
 .erro-texto {
@@ -285,23 +296,44 @@ svg.arvore-svg {
   font-weight: 600;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .topo {
-    padding: 16px;
+    padding: 14px 16px;
+  }
+
+  .topo-conteudo {
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .topo h1 {
     font-size: 1.2rem;
   }
 
+  .topo p {
+    font-size: 0.88rem;
+  }
+
+  .btn-tema {
+    width: 100%;
+    text-align: center;
+  }
+
   .container {
-    margin: 16px auto;
+    margin: 14px auto 24px;
     padding: 0 12px;
     gap: 12px;
   }
 
   .card {
-    padding: 16px;
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .linha-acao,
+  .linha-consulta {
+    flex-direction: column;
+    gap: 8px;
   }
 
   .linha-acao input[type="text"],
@@ -314,17 +346,33 @@ svg.arvore-svg {
     min-width: 0;
   }
 
+  .linha-percursos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
   .linha-percursos button {
-    flex: 1 1 calc(50% - 6px);
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .info-arvore {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
   }
 
   .area-arvore {
-    min-height: 240px;
-    padding: 12px;
+    min-height: 220px;
+    max-height: 420px;
+    padding: 10px;
   }
 
   svg.arvore-svg {
-    width: 640px;
+    width: 680px;
+    min-width: 680px;
     max-width: none;
   }
 }
