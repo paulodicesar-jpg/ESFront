@@ -225,23 +225,23 @@ button:disabled {
 
 .area-arvore {
   min-height: 260px;
-  max-height: 540px;
+  max-height: 440px;
   border: 1px dashed var(--border-dashed);
   border-radius: 8px;
   display: block;
   color: var(--text-muted);
-  padding: 14px;
+  padding: 12px;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 svg.arvore-svg {
   display: block;
-  width: 100%;
-  min-width: 640px;
-  max-width: 860px;
-  margin: 0 auto;
-  overflow: visible;
+  width: 680px;
+  min-width: 680px;
+  min-height: 240px;
+  max-width: none;
+  margin: 0;
 }
 
 .aresta {
