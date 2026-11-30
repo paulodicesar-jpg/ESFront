@@ -10,6 +10,7 @@ Aplicação web interativa para visualização, análise estrutural, consulta de
   - **Árvore Binária de Busca (BST)**
   - **Árvore Binária (comum)**
   - **Árvore Ternária (grau 3)**
+  
 - **Métricas da árvore:** exibe tipo (incluindo identificação de árvore binária cheia quando aplicável), nível máximo e grau da árvore.
 - **Nós por nível e capacidade:** apresenta a quantidade de nós em cada nível e o comparativo com a capacidade máxima ($2^{n-1}$ por nível e $2^n - 1$ no total para árvores binárias).
 - **Consulta de nó:** busca por seleção ou digitação, exibindo **filhos**, **ascendentes**, **descendentes** e **irmãos**, com destaque visual na árvore.
