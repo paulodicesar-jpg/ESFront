@@ -1,0 +1,330 @@
+:root {
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #475569;
+  --text-result: #334155;
+  --text-node: #0f172a;
+  --border-color: #e2e8f0;
+  --border-input: #cbd5e1;
+  --border-dashed: #cbd5e1;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #ffffff;
+
+  --secondary: #0f172a;
+  --secondary-hover: #1e293b;
+  --secondary-text: #ffffff;
+
+  --edge-stroke: #64748b;
+  --node-fill: #ffffff;
+  --node-stroke: #2563eb;
+  --node-highlight-fill: #fef08a;
+  --node-highlight-stroke: #ca8a04;
+  --node-visited-fill: #dbeafe;
+  --node-visited-stroke: #1d4ed8;
+
+  --error-text: #b91c1c;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-hover: #273549;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #cbd5e1;
+  --text-result: #e2e8f0;
+  --text-node: #f8fafc;
+  --border-color: #1f2937;
+  --border-input: #334155;
+  --border-dashed: #334155;
+
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-text: #ffffff;
+
+  --secondary: #334155;
+  --secondary-hover: #475569;
+  --secondary-text: #f8fafc;
+
+  --edge-stroke: #64748b;
+  --node-fill: #0f172a;
+  --node-stroke: #60a5fa;
+  --node-highlight-fill: #eab308;
+  --node-highlight-stroke: #fde047;
+  --node-visited-fill: #1e3a8a;
+  --node-visited-stroke: #93c5fd;
+
+  --error-text: #f87171;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.topo {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 20px 24px;
+}
+
+.topo-conteudo {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topo h1 {
+  font-size: 1.4rem;
+}
+
+.topo p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.linha-acao,
+.linha-consulta,
+.linha-percursos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+select {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background-color: var(--secondary);
+  color: var(--secondary-text);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background-color: var(--secondary-hover);
+}
+
+.btn-limpar,
+.btn-tema {
+  background-color: var(--bg-subtle);
+  color: var(--text-result);
+  border: 1px solid var(--border-input);
+}
+
+.btn-limpar:hover:not(:disabled),
+.btn-tema:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+.info-arvore {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.area-arvore {
+  min-height: 280px;
+  max-height: 620px;
+  border: 1px dashed var(--border-dashed);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--text-muted);
+  padding: 16px;
+  overflow: auto;
+}
+
+svg.arvore-svg {
+  width: 100%;
+  max-width: 860px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.aresta {
+  stroke: var(--edge-stroke);
+  stroke-width: 2;
+}
+
+.no-circulo {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  stroke-width: 2.5;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.no-circulo.destaque {
+  fill: var(--node-highlight-fill);
+  stroke: var(--node-highlight-stroke);
+  stroke-width: 3;
+}
+
+.no-circulo.visitado {
+  fill: var(--node-visited-fill);
+  stroke: var(--node-visited-stroke);
+}
+
+.no-texto {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text-node);
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+
+.resultado-consulta,
+.resultado-percurso {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-result);
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.erro-texto {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .topo {
+    padding: 16px;
+  }
+
+  .topo h1 {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    margin: 16px auto;
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .linha-acao input[type="text"],
+  .linha-acao select,
+  .linha-acao button,
+  .linha-consulta select,
+  .linha-consulta input[type="text"],
+  .linha-consulta button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .linha-percursos button {
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .area-arvore {
+    min-height: 240px;
+    padding: 12px;
+  }
+
+  svg.arvore-svg {
+    width: 640px;
+    max-width: none;
+  }
+}

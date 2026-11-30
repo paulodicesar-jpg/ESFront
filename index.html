@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árvores — Estrutura de Dados</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div>
+        <h1>Árvores em Estrutura de Dados</h1>
+        <p>Visualização interativa baseada no material da disciplina</p>
+      </div>
+      <button id="btn-tema" type="button" class="btn-tema">🌙 Tema escuro</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <label for="entrada-numeros">Digite números ou letras:</label>
+      <div class="linha-acao">
+        <input
+          id="entrada-numeros"
+          type="text"
+          value=""
+          placeholder="Ex: a b c d / 1 2 3 4"
+        />
+        <select id="select-tipo-arvore" aria-label="Tipo da árvore">
+          <option value="bst">Árvore Binária de Busca (BST)</option>
+          <option value="binaria">Árvore Binária (comum)</option>
+          <option value="ternaria">Árvore Ternária (grau 3)</option>
+        </select>
+        <button id="btn-gerar" type="button">Gerar árvore</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Área da Árvore</h2>
+      <div id="info-arvore" class="info-arvore">
+        <span><strong>Tipo:</strong> —</span>
+        <span><strong>Nível da árvore:</strong> —</span>
+        <span><strong>Grau da árvore:</strong> —</span>
+      </div>
+      <div id="area-arvore" class="area-arvore">
+        Aguardando a geração da árvore...
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Nós por Nível e Capacidade</h2>
+      <div id="analise-niveis" class="resultado-consulta">
+        Gere uma árvore para ver a distribuição de nós por nível.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Consulta de Nó</h2>
+      <div class="linha-consulta">
+        <select id="select-no" disabled aria-label="Selecionar nó existente">
+          <option value="">Selecione um nó...</option>
+        </select>
+        <input
+          id="input-no"
+          type="text"
+          placeholder="Ou digite um valor existente"
+          disabled
+        />
+        <button id="btn-consultar" type="button" class="btn-secundario" disabled>Consultar</button>
+      </div>
+      <div id="resultado-consulta" class="resultado-consulta">
+        Gere uma árvore para consultar filhos, ascendentes, descendentes e irmãos.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Percursos Recursivos</h2>
+      <div class="linha-percursos">
+        <button id="btn-pre-ordem" type="button" class="btn-secundario" disabled>Pré-ordem</button>
+        <button id="btn-in-ordem" type="button" class="btn-secundario" disabled>In-ordem</button>
+        <button id="btn-pos-ordem" type="button" class="btn-secundario" disabled>Pós-ordem</button>
+        <button id="btn-limpar" type="button" class="btn-limpar" disabled>Limpar</button>
+      </div>
+      <div id="resultado-percurso" class="resultado-percurso">
+        Gere uma árvore para rodar os percursos.
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
