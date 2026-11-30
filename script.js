@@ -282,12 +282,38 @@ function atualizarAnaliseNiveis(raiz) {
   analiseNiveis.innerHTML = [resumoGeral, ...linhasNiveis].join("");
 }
 
-function coletarNos(no, lista = []) {
+function obterPreOrdem(no, lista = []) {
   if (!no) return lista;
   lista.push(no.valor);
   for (const filho of obterFilhosNo(no)) {
-    coletarNos(filho, lista);
+    obterPreOrdem(filho, lista);
   }
+  return lista;
+}
+
+function obterInOrdem(no, lista = []) {
+  if (!no) return lista;
+  if (modoArvoreAtual === "ternaria") {
+    const filhos = obterFilhosNo(no);
+    if (filhos[0]) obterInOrdem(filhos[0], lista);
+    lista.push(no.valor);
+    for (let i = 1; i < filhos.length; i += 1) {
+      obterInOrdem(filhos[i], lista);
+    }
+    return lista;
+  }
+  obterInOrdem(no.esquerda, lista);
+  lista.push(no.valor);
+  obterInOrdem(no.direita, lista);
+  return lista;
+}
+
+function obterPosOrdem(no, lista = []) {
+  if (!no) return lista;
+  for (const filho of obterFilhosNo(no)) {
+    obterPosOrdem(filho, lista);
+  }
+  lista.push(no.valor);
   return lista;
 }
 
@@ -302,7 +328,7 @@ function popularSeletorNos(raiz) {
     return;
   }
 
-  const nos = coletarNos(raiz).sort(compararValores);
+  const nos = obterPreOrdem(raiz).sort(compararValores);
   for (const valor of nos) {
     const opt = document.createElement("option");
     opt.value = String(valor);
@@ -321,20 +347,28 @@ function buscarRelacoesNo(raiz, alvo) {
   const ascendentes = [];
 
   function localizar(atual, paiAtual) {
-    if (!atual || noEncontrado) return;
+    if (!atual) return false;
+
     if (atual.valor === alvo) {
       noEncontrado = atual;
       pai = paiAtual;
-      return;
+      return true;
     }
-    ascendentes.push(atual.valor);
+
     for (const filho of obterFilhosNo(atual)) {
-      if (!noEncontrado) localizar(filho, atual);
+      if (localizar(filho, atual)) {
+        ascendentes.push(atual.valor);
+        return true;
+      }
     }
+
+    return false;
   }
 
   localizar(raiz, null);
   if (!noEncontrado) return null;
+
+  ascendentes.reverse();
 
   const filhos = obterFilhosNo(noEncontrado).map((f) => f.valor);
 
@@ -403,41 +437,6 @@ function consultarNo(valorAlvo) {
     <div><strong>Descendentes:</strong> ${formatarLista(dados.descendentes, "Nenhum (nó folha)")}</div>
     <div><strong>Irmãos:</strong> ${formatarLista(dados.irmaos, "Nenhum")}</div>
   `;
-}
-
-function obterPreOrdem(no, lista = []) {
-  if (!no) return lista;
-  lista.push(no.valor);
-  for (const filho of obterFilhosNo(no)) {
-    obterPreOrdem(filho, lista);
-  }
-  return lista;
-}
-
-function obterInOrdem(no, lista = []) {
-  if (!no) return lista;
-  if (modoArvoreAtual === "ternaria") {
-    const filhos = obterFilhosNo(no);
-    if (filhos[0]) obterInOrdem(filhos[0], lista);
-    lista.push(no.valor);
-    for (let i = 1; i < filhos.length; i += 1) {
-      obterInOrdem(filhos[i], lista);
-    }
-    return lista;
-  }
-  obterInOrdem(no.esquerda, lista);
-  lista.push(no.valor);
-  obterInOrdem(no.direita, lista);
-  return lista;
-}
-
-function obterPosOrdem(no, lista = []) {
-  if (!no) return lista;
-  for (const filho of obterFilhosNo(no)) {
-    obterPosOrdem(filho, lista);
-  }
-  lista.push(no.valor);
-  return lista;
 }
 
 function atualizarBotoesPercurso(habilitado) {
@@ -659,7 +658,7 @@ btnGerar.addEventListener("click", () => {
     atualizarAnaliseNiveis(null);
     popularSeletorNos(null);
     atualizarBotoesPercurso(false);
-    areaArvore.innerHTML = erro;
+    areaArvore.innerHTML = `<span class="erro-texto">${erro}</span>`;
     resultadoConsulta.textContent =
       "Gere uma árvore para consultar filhos, ascendentes, descendentes e irmãos.";
     renderizarHistoricoPercursos();
