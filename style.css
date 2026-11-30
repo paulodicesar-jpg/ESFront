@@ -380,12 +380,67 @@ svg.arvore-svg {
     margin: 0;
   }
 
-  .rodape {
+  .rodape-creditos {
   max-width: 960px;
-  margin: 0 auto 32px;
-  padding: 14px 20px;
+  margin: 28px auto 36px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.creditos-aba {
+  position: relative;
+  font-size: 0.8rem;
+}
+
+.creditos-gatilho {
+  list-style: none;
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.45);
+  color: #94a3b8;
+  user-select: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.creditos-gatilho::-webkit-details-marker {
+  display: none;
+}
+
+.creditos-gatilho:hover {
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.creditos-conteudo {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  line-height: 1.45;
   text-align: center;
-  font-size: 0.9rem;
-  color: var(--texto-secundario, #64748b);
+  max-width: 420px;
+}
+
+:root:not([data-theme="dark"]) .creditos-gatilho {
+  background: rgba(255, 255, 255, 0.8);
+  color: #475569;
+  border-color: rgba(100, 116, 139, 0.25);
+}
+
+:root:not([data-theme="dark"]) .creditos-gatilho:hover {
+  color: #0f172a;
+  border-color: rgba(100, 116, 139, 0.45);
+}
+
+:root:not([data-theme="dark"]) .creditos-conteudo {
+  background: rgba(255, 255, 255, 0.95);
+  color: #334155;
+  border-color: rgba(100, 116, 139, 0.2);
 }
 }
