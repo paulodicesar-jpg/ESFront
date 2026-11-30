@@ -21,3 +21,7 @@ Aplicação web interativa para visualização, análise estrutural, consulta de
 - **HTML5** (`index.html`)
 - **CSS3** (`style.css` com variáveis CSS e `data-theme`)
 - **JavaScript** (`script.js` com renderização SVG dinâmica)
+
+## Créditos e Referências
+
+- **Material didático:** conteúdos e conceitos da disciplina de Estrutura de Dados baseados no material do **Prof. Fabiano Fagundes**.

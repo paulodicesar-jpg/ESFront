@@ -379,4 +379,13 @@ svg.arvore-svg {
     max-width: none;
     margin: 0;
   }
+
+  .rodape {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--texto-secundario, #64748b);
+}
 }
